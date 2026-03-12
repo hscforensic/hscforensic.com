@@ -1,1 +1,470 @@
-<!DOCTYPE html> <html> <head> <meta charset="UTF-8"> <title>HSC Forensic</title> </head> <body> <h1>HSC Forensic</h1> <p>Welcome to HSC Forensic official website.</p> </body> </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HSC Forensic Center</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #16345f;
+      background: #f7fbff;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid #dbe7f3;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand img {
+      height: 58px;
+      width: auto;
+      display: block;
+      border-radius: 4px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #143764;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #5b7697;
+      margin-top: 2px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #234d7a;
+    }
+
+    nav a:hover {
+      color: #0f6eb7;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(16, 84, 150, 0.92), rgba(23, 50, 96, 0.92)),
+        linear-gradient(180deg, #1e5f9b, #173260);
+      color: #ffffff;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero::before {
+      width: 420px;
+      height: 420px;
+      top: -140px;
+      right: -120px;
+    }
+
+    .hero::after {
+      width: 260px;
+      height: 260px;
+      bottom: -100px;
+      left: -80px;
+    }
+
+    .hero-inner {
+      position: relative;
+      padding: 100px 0 90px;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #dcecff;
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 6px 10px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      line-height: 1.15;
+      font-weight: 700;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 0;
+      font-size: 1.05rem;
+      color: #e5f1ff;
+    }
+
+    .test-note {
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: #cfe5ff;
+      opacity: 0.95;
+    }
+
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin: 0 0 12px;
+      color: #143764;
+    }
+
+    .section-desc {
+      max-width: 760px;
+      margin: 0 0 28px;
+      color: #54708f;
+    }
+
+    .about-grid,
+    .service-grid,
+    .contact-grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .about-grid {
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: stretch;
+    }
+
+    .service-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .contact-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #dce8f4;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(20, 55, 100, 0.06);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+      color: #153a68;
+    }
+
+    .card p {
+      margin: 0;
+      color: #55718f;
+    }
+
+    .highlight-list {
+      margin: 0;
+      padding-left: 18px;
+      color: #55718f;
+    }
+
+    .highlight-list li + li {
+      margin-top: 10px;
+    }
+
+    .service-tag {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 999px;
+      background: #e9f4ff;
+      color: #1462a8;
+    }
+
+    .contact-item {
+      margin-bottom: 14px;
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #153a68;
+    }
+
+    footer {
+      border-top: 1px solid #dbe7f3;
+      background: #ffffff;
+    }
+
+    .footer-wrap {
+      padding: 24px 0 34px;
+      font-size: 0.9rem;
+      color: #66809d;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 920px) {
+      .about-grid,
+      .service-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav {
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        align-items: flex-start;
+      }
+
+      .brand img {
+        height: 52px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-inner {
+        padding: 78px 0 72px;
+      }
+
+      .section {
+        padding: 56px 0;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .brand-title {
+        font-size: 1rem;
+      }
+
+      .brand-sub {
+        font-size: 0.73rem;
+      }
+
+      nav {
+        font-size: 0.92rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <div class="brand">
+        <img src="logo.png" alt="HSC Forensic Center logo" />
+        <div class="brand-text">
+          <div class="brand-title">HSC Forensic Center</div>
+          <div class="brand-sub">Forensic Science • Analytical Services • Research Support</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-kicker">Forensic Research Laboratory</div>
+        <h1>HSC Forensic Center</h1>
+        <p>
+          A developing laboratory website for forensic science, analytical support,
+          and specialized research services.
+        </p>
+        <div class="test-note">
+          This is currently a test page for preliminary website setup and design review.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section-title">About</h2>
+        <p class="section-desc">
+          HSC Forensic Center is being prepared as a professional web presence for a forensic
+          science laboratory focused on research, analytical expertise, and technical service.
+        </p>
+
+        <div class="about-grid">
+          <div class="card">
+            <h3>Laboratory Profile</h3>
+            <p>
+              This page is a temporary prototype designed to establish the core structure
+              of the official website. It presents a clean and research-oriented visual identity
+              suitable for a forensic center.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Current Focus</h3>
+            <ul class="highlight-list">
+              <li>Foundational web presence for the center</li>
+              <li>Professional branding with the HSC logo</li>
+              <li>Scalable structure for future content expansion</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services" style="background:#f0f7fd;">
+      <div class="container">
+        <h2 class="section-title">Services</h2>
+        <p class="section-desc">
+          Representative sections for future service descriptions can be placed here.
+          For now, the blocks below provide a structured preview layout.
+        </p>
+
+        <div class="service-grid">
+          <div class="card">
+            <div class="service-tag">Analytical Support</div>
+            <h3>Laboratory Analysis</h3>
+            <p>
+              Placeholder area for analytical workflows, instrumental support,
+              and scientific examination services.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="service-tag">Forensic Science</div>
+            <h3>Technical Consultation</h3>
+            <p>
+              Placeholder area for case-related consultation, research collaboration,
+              and forensic methodology support.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="service-tag">Research</div>
+            <h3>Project Development</h3>
+            <p>
+              Placeholder area for institutional projects, method development,
+              validation, and specialized scientific studies.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-desc">
+          Contact details can be updated later once the official communication channels are finalized.
+        </p>
+
+        <div class="contact-grid">
+          <div class="card">
+            <h3>General Information</h3>
+            <div class="contact-item">
+              <strong>Organization</strong>
+              HSC Forensic Center
+            </div>
+            <div class="contact-item">
+              <strong>Status</strong>
+              Website under preparation
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Contact Placeholder</h3>
+            <div class="contact-item">
+              <strong>Email</strong>
+              info@hscforensic.com
+            </div>
+            <div class="contact-item">
+              <strong>Website</strong>
+              hscforensic.com
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div>© 2026 HSC Forensic Center. All rights reserved.</div>
+      <div>Test Page / Initial Website Prototype</div>
+    </div>
+  </footer>
+
+</body>
+</html>
