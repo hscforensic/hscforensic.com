@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,10 +15,11 @@
 
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      color: #16345f;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif;
+      color: #173260;
       background: #f7fbff;
-      line-height: 1.6;
+      line-height: 1.7;
+      word-break: keep-all;
     }
 
     a {
@@ -27,7 +28,7 @@
     }
 
     .container {
-      width: min(1100px, 92%);
+      width: min(1120px, 92%);
       margin: 0 auto;
     }
 
@@ -36,16 +37,16 @@
       top: 0;
       z-index: 1000;
       background: rgba(255, 255, 255, 0.96);
-      border-bottom: 1px solid #dbe7f3;
+      border-bottom: 1px solid #dbe6f2;
       backdrop-filter: blur(8px);
     }
 
     .nav-wrap {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      padding: 14px 0;
+      align-items: center;
       gap: 24px;
+      padding: 14px 0;
     }
 
     .brand {
@@ -76,16 +77,16 @@
     }
 
     .brand-sub {
-      font-size: 0.78rem;
-      color: #5b7697;
+      font-size: 0.8rem;
+      color: #5d7897;
       margin-top: 2px;
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 28px;
-      font-size: 0.96rem;
+      gap: 26px;
+      font-size: 0.95rem;
       font-weight: 600;
       color: #234d7a;
     }
@@ -97,10 +98,10 @@
     .hero {
       position: relative;
       overflow: hidden;
-      background:
-        linear-gradient(135deg, rgba(16, 84, 150, 0.92), rgba(23, 50, 96, 0.92)),
-        linear-gradient(180deg, #1e5f9b, #173260);
       color: #ffffff;
+      background:
+        linear-gradient(135deg, rgba(16, 84, 150, 0.94), rgba(23, 50, 96, 0.94)),
+        linear-gradient(180deg, #1e5f9b, #173260);
     }
 
     .hero::before,
@@ -108,7 +109,7 @@
       content: "";
       position: absolute;
       border-radius: 50%;
-      background: rgba(255,255,255,0.08);
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .hero::before {
@@ -121,13 +122,13 @@
     .hero::after {
       width: 260px;
       height: 260px;
-      bottom: -100px;
-      left: -80px;
+      bottom: -90px;
+      left: -70px;
     }
 
     .hero-inner {
       position: relative;
-      padding: 100px 0 90px;
+      padding: 104px 0 92px;
     }
 
     .hero-kicker {
@@ -144,59 +145,57 @@
 
     .hero h1 {
       margin: 0 0 14px;
-      font-size: clamp(2rem, 4vw, 3.6rem);
-      line-height: 1.15;
+      font-size: clamp(2.1rem, 4vw, 3.8rem);
+      line-height: 1.14;
       font-weight: 700;
     }
 
     .hero p {
-      max-width: 700px;
+      max-width: 760px;
       margin: 0;
-      font-size: 1.05rem;
-      color: #e5f1ff;
+      font-size: 1.04rem;
+      color: #e7f2ff;
     }
 
     .test-note {
       margin-top: 18px;
-      font-size: 0.82rem;
-      color: #cfe5ff;
+      font-size: 0.83rem;
+      color: #d4e8ff;
       opacity: 0.95;
     }
 
     .section {
-      padding: 72px 0;
+      padding: 76px 0;
+    }
+
+    .section.alt {
+      background: #f0f7fd;
     }
 
     .section-title {
-      font-size: 2rem;
       margin: 0 0 12px;
+      font-size: 2rem;
       color: #143764;
     }
 
     .section-desc {
-      max-width: 760px;
-      margin: 0 0 28px;
-      color: #54708f;
+      max-width: 780px;
+      margin: 0 0 30px;
+      color: #55718f;
     }
 
-    .about-grid,
-    .service-grid,
-    .contact-grid {
+    .grid-2,
+    .grid-3 {
       display: grid;
       gap: 22px;
     }
 
-    .about-grid {
+    .grid-2 {
       grid-template-columns: 1.2fr 0.8fr;
-      align-items: stretch;
     }
 
-    .service-grid {
+    .grid-3 {
       grid-template-columns: repeat(3, 1fr);
-    }
-
-    .contact-grid {
-      grid-template-columns: 1fr 1fr;
     }
 
     .card {
@@ -208,9 +207,8 @@
     }
 
     .card h3 {
-      margin-top: 0;
-      margin-bottom: 12px;
-      font-size: 1.2rem;
+      margin: 0 0 12px;
+      font-size: 1.18rem;
       color: #153a68;
     }
 
@@ -219,13 +217,13 @@
       color: #55718f;
     }
 
-    .highlight-list {
+    .list {
       margin: 0;
       padding-left: 18px;
       color: #55718f;
     }
 
-    .highlight-list li + li {
+    .list li + li {
       margin-top: 10px;
     }
 
@@ -266,9 +264,8 @@
     }
 
     @media (max-width: 920px) {
-      .about-grid,
-      .service-grid,
-      .contact-grid {
+      .grid-2,
+      .grid-3 {
         grid-template-columns: 1fr;
       }
 
@@ -282,10 +279,6 @@
         flex-wrap: wrap;
       }
 
-      .brand {
-        align-items: flex-start;
-      }
-
       .brand img {
         height: 52px;
       }
@@ -293,11 +286,11 @@
 
     @media (max-width: 640px) {
       .hero-inner {
-        padding: 78px 0 72px;
+        padding: 80px 0 72px;
       }
 
       .section {
-        padding: 56px 0;
+        padding: 58px 0;
       }
 
       .card {
@@ -309,7 +302,7 @@
       }
 
       .brand-sub {
-        font-size: 0.73rem;
+        font-size: 0.72rem;
       }
 
       nav {
@@ -326,7 +319,7 @@
         <img src="logo.png" alt="HSC Forensic Center logo" />
         <div class="brand-text">
           <div class="brand-title">HSC Forensic Center</div>
-          <div class="brand-sub">Forensic Science • Analytical Services • Research Support</div>
+          <div class="brand-sub">Forensic Science · Drug Screening · Analytical Support</div>
         </div>
       </div>
 
@@ -342,14 +335,14 @@
   <main>
     <section class="hero" id="home">
       <div class="container hero-inner">
-        <div class="hero-kicker">Forensic Research Laboratory</div>
+        <div class="hero-kicker">Forensic Research & Analytical Services</div>
         <h1>HSC Forensic Center</h1>
         <p>
-          A developing laboratory website for forensic science, analytical support,
-          and specialized research services.
+          정희선 포렌식 센터는 법과학 분석 전문성을 기반으로
+          마약류 예비검출, 정밀 분석, 통합 판정 시스템 구축을 준비하는 전문 기관입니다.
         </p>
         <div class="test-note">
-          This is currently a test page for preliminary website setup and design review.
+          본 페이지는 초기 구축 단계의 테스트 홈페이지입니다.
         </div>
       </div>
     </section>
@@ -358,65 +351,67 @@
       <div class="container">
         <h2 class="section-title">About</h2>
         <p class="section-desc">
-          HSC Forensic Center is being prepared as a professional web presence for a forensic
-          science laboratory focused on research, analytical expertise, and technical service.
+          HSC Forensic Center는 법과학, 생체시료 분석, 마약류 분석 분야의 전문성을 바탕으로
+          신뢰도 높은 검사 및 연구 서비스를 제공하기 위해 준비 중인 기관입니다.
+          소변 기반 마약류 예비검출과 정밀 분석을 연계한 통합 판정 체계를 중심으로,
+          향후 공공 및 민간 분야에 적용 가능한 검사 서비스 기반을 구축하고자 합니다.
         </p>
 
-        <div class="about-grid">
+        <div class="grid-2">
           <div class="card">
-            <h3>Laboratory Profile</h3>
+            <h3>센터 소개</h3>
             <p>
-              This page is a temporary prototype designed to establish the core structure
-              of the official website. It presents a clean and research-oriented visual identity
-              suitable for a forensic center.
+              정희선 포렌식 센터는 예비검사 단계에서 발생할 수 있는 위양성·위음성 문제를 줄이고,
+              보다 신뢰성 있는 판정 체계를 마련하기 위해 분석 기술과 운영 절차를 함께 고도화하는 방향으로 준비되고 있습니다.
+              단순한 검사 수행을 넘어, 검사 결과의 해석과 활용까지 고려한 실질적인 법과학 서비스 모델을 지향합니다.
             </p>
           </div>
 
           <div class="card">
-            <h3>Current Focus</h3>
-            <ul class="highlight-list">
-              <li>Foundational web presence for the center</li>
-              <li>Professional branding with the HSC logo</li>
-              <li>Scalable structure for future content expansion</li>
+            <h3>핵심 방향</h3>
+            <ul class="list">
+              <li>소변 기반 마약류 예비검출 기술 고도화</li>
+              <li>정밀 분석 기반의 신뢰도 높은 결과 검증 체계 구축</li>
+              <li>공공기관 및 민간 분야 확장을 고려한 운영 기반 마련</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="services" style="background:#f0f7fd;">
+    <section class="section alt" id="services">
       <div class="container">
         <h2 class="section-title">Services</h2>
         <p class="section-desc">
-          Representative sections for future service descriptions can be placed here.
-          For now, the blocks below provide a structured preview layout.
+          본 홈페이지는 현재 테스트 페이지이지만, 향후 아래와 같은 법과학 기반 분석 서비스 및 기술 지원 내용을 중심으로
+          구체화될 예정입니다.
         </p>
 
-        <div class="service-grid">
+        <div class="grid-3">
           <div class="card">
-            <div class="service-tag">Analytical Support</div>
-            <h3>Laboratory Analysis</h3>
+            <div class="service-tag">Screening</div>
+            <h3>마약류 예비검출 검사</h3>
             <p>
-              Placeholder area for analytical workflows, instrumental support,
-              and scientific examination services.
+              소변 기반의 예비검출 기술을 활용하여 주요 마약류 및 대사체를 대상으로 한
+              선별 검사 체계를 구축하고 있습니다. 현장 활용 가능성과 판정의 일관성을 함께 고려한 방향으로 준비 중입니다.
             </p>
           </div>
 
           <div class="card">
-            <div class="service-tag">Forensic Science</div>
-            <h3>Technical Consultation</h3>
+            <div class="service-tag">Analysis</div>
+            <h3>정밀 분석 및 결과 검증</h3>
             <p>
-              Placeholder area for case-related consultation, research collaboration,
-              and forensic methodology support.
+              LC-MS/MS 및 GC-MS 기반의 정밀 분석을 통해 예비검사 결과를 보완하고,
+              보다 높은 신뢰도의 확인 절차를 제공할 수 있는 분석 체계를 목표로 하고 있습니다.
             </p>
           </div>
 
           <div class="card">
-            <div class="service-tag">Research</div>
-            <h3>Project Development</h3>
+            <div class="service-tag">Solution</div>
+            <h3>기관 맞춤형 통합 지원</h3>
             <p>
-              Placeholder area for institutional projects, method development,
-              validation, and specialized scientific studies.
+              공공기관, 민간 검사 서비스, 직장 내 마약 검사 등 다양한 현장에 적용 가능한
+              통합 판정 및 운영 지원 모델을 지향하며, 향후 서비스 확장을 위한 기반을 마련하고 있습니다.
             </p>
           </div>
         </div>
@@ -427,24 +422,25 @@
       <div class="container">
         <h2 class="section-title">Contact</h2>
         <p class="section-desc">
-          Contact details can be updated later once the official communication channels are finalized.
+          문의 채널은 추후 정식 오픈에 맞추어 업데이트될 예정입니다.
+          현재는 테스트 페이지 단계로, 기본 연락 정보만 안내합니다.
         </p>
 
-        <div class="contact-grid">
+        <div class="grid-2">
           <div class="card">
-            <h3>General Information</h3>
+            <h3>센터 정보</h3>
             <div class="contact-item">
-              <strong>Organization</strong>
+              <strong>기관명</strong>
               HSC Forensic Center
             </div>
             <div class="contact-item">
-              <strong>Status</strong>
-              Website under preparation
+              <strong>상태</strong>
+              웹사이트 구축 및 시범 운영 준비 중
             </div>
           </div>
 
           <div class="card">
-            <h3>Contact Placeholder</h3>
+            <h3>문의 안내</h3>
             <div class="contact-item">
               <strong>Email</strong>
               info@hscforensic.com
